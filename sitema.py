@@ -1,7 +1,4 @@
-# Sistema de Monitoreo V1
-
-# Variable global
-LIMITE_TEMPERATURA = 50
+# Sistema de Monitoreo V4 (Me olvide modificar antes)
 
 def ingresar_temperatura():
     return float(input("Ingrese temperatura: "))
@@ -13,8 +10,8 @@ def validar_temperatura(temp):
     
     return True
 
-def evaluar_temperatura(temp):
-    if temp > LIMITE_TEMPERATURA:
+def evaluar_temperatura(temp, limite):
+    if temp > limite:
         return "ALERTA"
     return "NORMAL"
 
@@ -23,8 +20,10 @@ def mostrar_resultado(estado):
 
 
 # Programa principal
+LIMITE_TEMPERATURA = 50
+
 temperatura = ingresar_temperatura()
 
 if validar_temperatura(temperatura):
-    estado = evaluar_temperatura(temperatura)
+    estado = evaluar_temperatura(temperatura, LIMITE_TEMPERATURA)
     mostrar_resultado(estado)
